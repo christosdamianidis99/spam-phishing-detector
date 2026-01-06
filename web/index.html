@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Spam & Phishing Detector</title>
+    <link rel="stylesheet" href="./assets/style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <header class="header">
+        <h1>Spam & Phishing Detector</h1>
+        <p class="muted">
+          Portfolio demo: ML-based spam + phishing detection with explanations.
+        </p>
+      </header>
+
+      <section class="card">
+        <div class="row">
+          <div>
+            <h2>Connection</h2>
+            <p class="muted">
+              API base:
+              <code id="apiBase">loading...</code>
+            </p>
+          </div>
+
+          <div class="right">
+            <button id="btnHealth" class="btn">Check /health</button>
+          </div>
+        </div>
+
+        <pre id="healthOut" class="pre muted"></pre>
+      </section>
+
+      <section class="card">
+        <h2>Analyze text</h2>
+
+        <label class="label" for="textInput">Paste message or email text</label>
+        <textarea
+          id="textInput"
+          class="textarea"
+          rows="7"
+          placeholder="Paste suspicious text here..."
+        >Your account has been suspended. Verify your identity immediately by clicking the secure link below to restore access.</textarea>
+
+        <div class="row gap">
+          <button id="btnAnalyze" class="btn primary">Analyze</button>
+          <span id="status" class="muted"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Result</h2>
+
+        <div class="grid">
+          <div class="metric">
+            <div class="k">Risk level</div>
+            <div class="v" id="riskLevel">-</div>
+          </div>
+
+          <div class="metric">
+            <div class="k">Phishing probability</div>
+            <div class="v" id="phishProb">-</div>
+          </div>
+
+          <div class="metric">
+            <div class="k">Spam probability</div>
+            <div class="v" id="spamProb">-</div>
+          </div>
+
+          <div class="metric">
+            <div class="k">Labels</div>
+            <div class="v" id="labels">-</div>
+          </div>
+        </div>
+
+        <h3>Reasons</h3>
+        <ul id="reasons" class="list"></ul>
+
+        <div class="two-col">
+          <div>
+            <h3>Spam explanations</h3>
+            <ul id="spamExp" class="list"></ul>
+          </div>
+          <div>
+            <h3>Phishing explanations</h3>
+            <ul id="phishExp" class="list"></ul>
+          </div>
+        </div>
+
+        <h3>Normalized preview</h3>
+        <pre id="preview" class="pre"></pre>
+
+        <details>
+          <summary>Raw JSON</summary>
+          <pre id="rawJson" class="pre"></pre>
+        </details>
+      </section>
+
+      <footer class="footer muted">
+        <p>
+          Built by Christos. Deployed UI on Netlify and API on Render.
+        </p>
+      </footer>
+    </div>
+
+    <script src="./assets/config.js"></script>
+    <script src="./assets/app.js"></script>
+  </body>
+</html>

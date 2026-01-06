@@ -1,0 +1,10 @@
+{
+  "spam": {
+    "review": 0.5,
+    "danger": 0.9
+  },
+  "phishing": {
+    "review": 0.5019,
+    "danger": 0.8391
+  }
+}

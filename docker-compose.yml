@@ -1,0 +1,19 @@
+services:
+  api:
+    image: spam-phishing-api:0.1
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8000"
+
+  ui:
+    build:
+      context: ./ui
+      dockerfile: Dockerfile
+    environment:
+      - SPAM_PHISH_API_BASE=http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
